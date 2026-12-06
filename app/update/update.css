@@ -398,3 +398,21 @@
 .upd .njn{display:none}
 @media (max-width:1199px){.upd .fset-d{display:none}.upd .fset-t{display:contents}}
 @media (max-width:767px){.upd .fset-t{display:none}.upd .fset-m{display:contents}.upd .nav .njn{display:block;top:57px}.upd .nav .njn-l{left:28.5px}.upd .nav .njn-r{left:calc(100% - 11.5px)}}
+
+/* ---- Wide screens (>1440): content stays 1440px and centred, backgrounds run edge to edge ----
+   Nav, stats, CTA and footer get negative margins + matching extra padding so their own
+   backgrounds/lines reach the viewport edges while their content stays where it was.
+   Section lines use a border-image outset (not clipped by #experience's overflow:hidden).
+   .upd's overflow-x:clip trims anything past the viewport, so no horizontal scroll. */
+@media (min-width:1441px){
+.upd{background:var(--bg)}
+.upd .nav,.upd .stats,.upd .cta,.upd .foot{margin-inline:calc(720px - 50vw)}
+.upd .nav{padding-inline:calc(48px + 50vw - 720px)}
+.upd .stats,.upd .cta{padding-inline:calc(var(--pl) + 50vw - 720px) calc(var(--pr) + 50vw - 720px)}
+.upd .foot{padding-inline:calc(104px + 50vw - 720px)}
+.upd .sec{border-image:linear-gradient(var(--bd),var(--bd)) 1 0 0/1px 0 0/0 100vmax}
+/* the gutter column covers everything left of the rule, as it does at 1440 */
+.upd .gut{border-image:linear-gradient(var(--bg),var(--bg)) fill 0/0/0 0 0 100vmax}
+/* soften the hero photo's right edge, which would otherwise end in a hard line at x=1440 */
+.upd .hero::after{content:"";position:absolute;top:0;right:0;width:200px;height:740px;background:linear-gradient(90deg,rgba(10,10,10,0),#0A0A0A);pointer-events:none}
+}
