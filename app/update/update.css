@@ -285,9 +285,9 @@
 .upd .talk{display:none}
 .upd .burger{width:56px;height:56px;margin-right:0}
 .upd .menu{inset:57px 0 auto}
-.upd .hero{padding:40px var(--pr) 32px var(--pl);text-align:center}
+.upd .hero{padding:40px var(--pr) 32px var(--pl);text-align:left}
 .upd .hero .photo,.upd .hero .dots,.upd .hero .g2,.upd .hero .g3{display:none}
-.upd .copy{max-width:none;justify-items:center;gap:20px}
+.upd .copy{max-width:none;justify-items:start;gap:20px}
 .upd .h1{font-size:44px}
 .upd .btns{flex-direction:column;width:100%}
 .upd .btns .btn{width:100%}
