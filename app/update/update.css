@@ -279,7 +279,7 @@
 .upd .foot .bot{padding-top:16px}
 }
 @media (max-width:767px){
-.upd{--pl:44px;--pr:28px;--gx:28px;--nr:5px}
+.upd{--pl:45px;--pr:28px;--gx:28px;--nr:5px}
 .upd .nav{height:57px;padding:0 0 0 16px}
 .upd .nav .logo img{height:36px}
 .upd .talk{display:none}
@@ -351,7 +351,7 @@
 .upd .head>div{gap:16px}
 .upd .svc{gap:24px}
 .upd .exp .intro p{font-size:14px;line-height:1.5;margin-top:16px}
-.upd .gwrap{width:auto;max-width:none;height:300px;aspect-ratio:auto;margin:-20px -16px -56px -15px;background:var(--bg)}
+.upd .gwrap{width:auto;max-width:none;height:300px;aspect-ratio:auto;margin:-20px -16px -56px -16px;background:var(--bg)}
 .upd .gwrap .globe{left:50%;top:0;width:540px;height:300px;transform:translateX(-50%)}
 .upd .job,.upd .job:first-child{padding:15px 0;gap:7px 16px}
 .upd .job .r{gap:4px}
