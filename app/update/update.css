@@ -393,9 +393,7 @@
 @media (max-width:767px){.upd .fset-t{display:none}.upd .fset-m{display:contents}.upd .nav .njn{display:block;top:57px}.upd .nav .njn-l{left:28.5px}.upd .nav .njn-r{left:calc(100% - 11.5px)}}
 
 
-/* Desktop stats top line: drawn as its own layer above the hero's positioned photo/gradients,
-   instead of the inset box-shadow, which paints beneath them and could be hidden in some browsers. */
+/* Desktop: no line between the hero and the stats row (owner's call; tablet/mobile keep theirs). */
 @media (min-width:1200px){
-.upd .stats{position:relative;box-shadow:none}
-.upd .stats::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--bd);z-index:1;pointer-events:none}
+.upd .stats{box-shadow:none}
 }
