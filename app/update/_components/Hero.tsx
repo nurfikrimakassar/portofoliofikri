@@ -1,14 +1,13 @@
-import { Fragment } from "react";
 import { updateHome } from "@/data/update-home";
 import { V } from "./Copy";
 
 const { hero } = updateHome;
 const firstAccent = hero.titleParts.findIndex((p) => typeof p !== "string");
 
-/** First accent: a cursor drags a selection box over it, then it turns orange. CSS only, plays once (update.css, "Headline edit"). */
-function EditedWord({ children }: { children: string }) {
+/** Accents are "edited" in turn: a cursor drags a selection box over the phrase, then it turns orange. CSS loop in update.css, "Headline edit". */
+function EditedPhrase({ step, children }: { step: 1 | 2; children: string }) {
   return (
-    <em className="hw">
+    <em className={`hw hw${step}`}>
       <span className="hp">{children}</span>
       <span className="hsel" aria-hidden="true">
         <i />
@@ -24,18 +23,6 @@ function EditedWord({ children }: { children: string }) {
       </span>
     </em>
   );
-}
-
-/** Later accents turn orange word by word once the first one is done. */
-function paintWords(text: string) {
-  return text.split(" ").map((w, i) => (
-    <Fragment key={i}>
-      {i > 0 && " "}
-      <span className="hp" style={{ "--d": `${3.2 + i * 0.25}s` } as React.CSSProperties}>
-        {w}
-      </span>
-    </Fragment>
-  ));
 }
 
 export default function Hero() {
@@ -56,7 +43,13 @@ export default function Hero() {
           </span>
           <h1 className="h1">
             {hero.titleParts.map((p, i) =>
-              typeof p === "string" ? p : i === firstAccent ? <EditedWord key={i}>{p.accent}</EditedWord> : <em key={i}>{paintWords(p.accent)}</em>,
+              typeof p === "string" ? (
+                p
+              ) : (
+                <EditedPhrase key={i} step={i === firstAccent ? 1 : 2}>
+                  {p.accent}
+                </EditedPhrase>
+              ),
             )}
           </h1>
           <p className="lead">{hero.intro}</p>
