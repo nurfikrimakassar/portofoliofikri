@@ -53,7 +53,7 @@
 .upd .hero .photo{position:absolute;left:calc(100% - 758px);top:0;width:758px;height:740px;background:url(/images/update/hero.png) 0 0/758px 740px no-repeat}
 .upd .hero .g2{position:absolute;left:calc(100% - 758px);top:-21px;width:519px;height:842px;background:linear-gradient(110.45deg,#0A0A0A 12.1%,rgba(10,10,10,0) 59.6%)}
 .upd .hero .g3{position:absolute;left:calc(100% - 758px);top:-33px;width:355px;height:842px;background:linear-gradient(90deg,#0A0A0A,rgba(10,10,10,0))}
-.upd .hero .dots{display:none}
+.upd .hero .dots,.upd .hero .glow,.upd .hero .rim{display:none}
 .upd .copy{position:relative;display:grid;gap:32px;max-width:835px;justify-items:start}
 .upd .chip{display:inline-flex;align-items:center;gap:10px;padding:7px 12px;border:1px solid var(--bd);background:var(--sf);border-radius:3px;color:var(--t2)}
 .upd .chip i{width:8px;height:8px;border-radius:50%;background:var(--gr)}
@@ -396,4 +396,25 @@
 /* Desktop: no line between the hero and the stats row (owner's call; tablet/mobile keep theirs). */
 @media (min-width:1200px){
 .upd .stats{box-shadow:none}
+}
+
+/* Desktop hero: cut-out portrait lit from behind. Ember core -> copper -> oxblood -> page black,
+   so the orange reads as light in the room instead of a flat panel. Tablet/mobile keep their photo. */
+@media (min-width:1200px){
+.upd .hero .glow{display:block;position:absolute;right:0;top:0;width:900px;height:100%;
+background:
+radial-gradient(250px 290px at 612px 235px,rgba(255,122,56,.7),rgba(254,95,33,.36) 45%,rgba(254,95,33,0) 100%),
+radial-gradient(470px 480px at 620px 290px,rgba(232,74,16,.8),rgba(160,46,12,.5) 48%,rgba(90,24,8,0) 100%),
+radial-gradient(600px 560px at 600px 360px,rgba(110,32,10,.7),rgba(56,17,7,.42) 55%,rgba(10,10,10,0) 100%);
+-webkit-mask:linear-gradient(90deg,transparent,#000 46%,#000 80%,transparent),linear-gradient(rgba(0,0,0,.3),#000 26%);
+-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 46%,#000 80%,transparent),linear-gradient(rgba(0,0,0,.3),#000 26%);mask-composite:intersect}
+.upd .hero .glow::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.upd .hero .photo{left:auto;right:0;width:753px;height:740px;background:url(/images/update/hero-cutout.webp) 0 0/753px 740px no-repeat}
+.upd .hero .rim{display:block;position:absolute;right:0;top:0;width:753px;height:740px;background:url(/images/update/hero-rim.webp) 0 0/753px 740px no-repeat;mix-blend-mode:screen}
+.upd .hero .g2{display:none}
+.upd .hero .g3{left:0;right:0;top:auto;bottom:0;width:auto;height:240px;background:linear-gradient(rgba(10,10,10,0),#0A0A0A)}
+/* Keep the headline on three lines and clear of the portrait on narrower desktops. */
+.upd .h1{font-size:min(7.2vw,104px,calc((100vw - 604px)/7.8));max-width:8.05em}
+.upd .lead{max-width:min(620px,calc(100vw - 680px))}
 }

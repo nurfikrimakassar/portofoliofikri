@@ -7,7 +7,9 @@ export default function Hero() {
   return (
     <>
       <header className="hero" id="hero">
+        <div className="glow" />
         <div className="photo" role="img" aria-label="Portrait of Nurfikri" />
+        <div className="rim" />
         <div className="g2" />
         <div className="g3" />
         <div className="copy">
