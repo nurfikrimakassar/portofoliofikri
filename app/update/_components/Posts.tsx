@@ -1,5 +1,5 @@
 import { updateHome } from "@/data/update-home";
-import { A, MoreButton, SectionHead, V } from "./Copy";
+import { A, GoArrow, MoreButton, SectionHead, V } from "./Copy";
 
 const { posts } = updateHome;
 
@@ -20,7 +20,10 @@ export default function Posts() {
               <p>
                 <V copy={p.body} />
               </p>
-              <span className="go">Read article →</span>
+              <span className="go">
+                Read article
+                <GoArrow />
+              </span>
             </div>
             <div className="ph mono">Cover photo</div>
           </A>

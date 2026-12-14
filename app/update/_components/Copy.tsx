@@ -55,3 +55,14 @@ export function MoreButton({ label, href, mobile }: { label: Copy; href: string;
     </A>
   );
 }
+
+/** Round arrow at the end of a card's action row. */
+export function GoArrow() {
+  return (
+    <i className="ga" aria-hidden="true">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+      </svg>
+    </i>
+  );
+}

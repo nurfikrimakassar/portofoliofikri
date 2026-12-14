@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { updateHome } from "@/data/update-home";
-import { A, MoreButton, SectionHead, V } from "./Copy";
+import { A, GoArrow, MoreButton, SectionHead, V } from "./Copy";
 
 const { work } = updateHome;
 
@@ -30,9 +30,9 @@ export default function WorkCarousel() {
               <div className="meta mono">
                 <span>
                   <b>{p.index}</b>
-                  {p.category}
+                  {p.year}
                 </span>
-                <span>{p.year}</span>
+                <span className="tag">{p.category}</span>
               </div>
               <h3 className="h3">
                 <V copy={p.title} />
@@ -40,7 +40,10 @@ export default function WorkCarousel() {
               <p>
                 <V copy={p.body} />
               </p>
-              <span className="go">Read case study →</span>
+              <span className="go">
+                Read case study
+                <GoArrow />
+              </span>
             </div>
           </A>
         ))}

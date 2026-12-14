@@ -1,5 +1,6 @@
 import { updateHome } from "@/data/update-home";
 import { SectionHead, V } from "./Copy";
+import ServiceArt from "./ServiceArt";
 
 const { services } = updateHome;
 
@@ -10,11 +11,7 @@ export default function Services() {
       <div className="svc">
         {services.items.map((s) => (
           <article key={s.index}>
-            <div className="bar">
-              <i style={{ background: "#FE5F21" }} />
-              <i style={{ background: "#FAE469" }} />
-              <i style={{ background: "#35D49C" }} />
-            </div>
+            <ServiceArt name={s.art} />
             <div className="inner">
               <span className="mono idx">{s.index}</span>
               <h3 className="h3">{s.title}</h3>

@@ -20,7 +20,7 @@ export default function ProductCard() {
         <div className="ph mono">Product preview</div>
         <div className="info">
           <div>
-            <span className="tag">{product.status}</span>
+            <span className="tag soon">{product.status}</span>
           </div>
           <span className="mono" style={{ color: "var(--ac)" }}>
             {product.eyebrow}

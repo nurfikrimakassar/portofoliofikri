@@ -58,6 +58,7 @@ export const updateHome = {
     items: [
       {
         index: "01 / WEB",
+        art: "web" as const,
         title: "Web development",
         body: {
           desktop: "Full-stack websites and portals built with Next.js, React and Node.js, from registration systems to landing pages.",
@@ -68,6 +69,7 @@ export const updateHome = {
       },
       {
         index: "02 / AUTOMATION",
+        art: "automation" as const,
         title: "Automation",
         body: {
           desktop: "Workflows that remove repetitive work: Telegram bots, Apps Script, Zapier and Make, connected to the tools teams already use.",
@@ -78,6 +80,7 @@ export const updateHome = {
       },
       {
         index: "03 / DESIGN",
+        art: "design" as const,
         title: "Design & identity",
         body: {
           desktop: "Social media systems, book layouts and visual identities, plus UI/UX design for digital products.",
