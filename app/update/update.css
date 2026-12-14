@@ -538,3 +538,65 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 .upd .prod .info{border-radius:0 0 11px 11px}
 .upd .pc .b{padding:18px}
 }
+
+/* ---- Headline edit ----
+   Resting styles are the finished headline, so no-animation and reduced-motion visitors get the final frame.
+   Timeline (s): cursor arrives 1.25 · box drawn 1.4-2.1 · word painted 2.35 · following words from 3.2 (--d). */
+.upd .hw{position:relative;display:inline-block}
+.upd .hsel,.upd .hcur{position:absolute;left:-.04em;top:.04em;width:calc(100% + .15em);height:.87em;pointer-events:none}
+.upd .hsel{border:1.5px solid var(--or);background:rgba(254,95,33,.08)}
+.upd .hsel i{position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid var(--or);box-sizing:border-box}
+.upd .hsel i:nth-child(1){left:-5px;top:-5px}.upd .hsel i:nth-child(2){right:-5px;top:-5px}
+.upd .hsel i:nth-child(3){left:-5px;bottom:-5px}.upd .hsel i:nth-child(4){right:-5px;bottom:-5px}
+.upd .hcur{z-index:2;transform:translate(calc(100% + 1.52em),calc(100% + 1.38em))}
+.upd .hcur svg{position:absolute;left:-2px;top:-2px}
+.upd .hcur b{position:absolute;left:16px;top:20px;padding:4px 9px;border-radius:6px;background:var(--or);color:#fff;font:500 13px/17px var(--sans);letter-spacing:0;white-space:nowrap}
+.upd .hcur b::before{content:attr(data-name)}
+@media (max-width:1199px){
+/* No free space to park the cursor next to a smaller headline: it leaves once the word is painted. */
+.upd .hcur{opacity:0}
+.upd .hcur svg{width:18px;height:auto}
+.upd .hcur b{left:12px;top:15px;padding:2px 7px;font-size:11px;line-height:15px}
+.upd .hsel i{width:7px;height:7px}
+}
+@media (prefers-reduced-motion:no-preference){
+.upd .hp{animation:upd-paint .35s ease-out var(--d,2.35s) backwards}
+.upd .hsel{animation:upd-draw .7s ease-in-out 1.4s backwards,upd-show .01s linear 1.4s backwards}
+.upd .hsel i{animation:upd-show .01s linear 2.12s backwards}
+.upd .hcur{animation:upd-cursor 3.6s linear backwards}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:1199px){
+.upd .hcur{animation:upd-cursor 3.6s linear backwards,upd-leave 3.1s linear}
+}
+@keyframes upd-paint{from{color:var(--t1)}}
+@keyframes upd-draw{from{width:0;height:0}}
+@keyframes upd-show{from{opacity:0}}
+@keyframes upd-leave{0%,88%{opacity:1}100%{opacity:0}}
+@keyframes upd-cursor{
+0%,13.9%{transform:translate(4.2em,3.67em);animation-timing-function:ease-in-out}
+34.7%,38.9%{transform:translate(0,0);animation-timing-function:ease-in-out}
+58.3%,76.4%{transform:translate(100%,100%);animation-timing-function:ease-in-out}
+}
+
+/* ---- Latest writing carousel (desktop) ---- */
+.upd .pdots,.upd .post.upcoming{display:none}
+@media (min-width:1200px){
+.upd .posts{container-type:inline-size;position:relative;display:block;height:420px}
+.upd .post,.upd .post.upcoming{--w:min(66cqw,960px);position:absolute;top:0;left:calc(50% - var(--w)/2);width:var(--w);height:420px;display:flex;flex-direction:row;z-index:1;opacity:.38;transition:transform .8s ease-in-out,opacity .8s ease-in-out,border-color .25s}
+.upd .post[data-pos=front],.upd .post[data-pos=front]:hover{z-index:3;opacity:1;transform:none;box-shadow:var(--lift),0 24px 60px rgba(0,0,0,.7)}
+/* .4262w = half the width of the card once scaled and tilted, so its outer corner meets the content edge. */
+.upd .post[data-pos=next]{transform:translateX(calc(50cqw - var(--w)*.4262)) scale(.82) rotate(5deg)}
+.upd .post[data-pos=prev]{transform:translateX(calc(var(--w)*.4262 - 50cqw)) scale(.82) rotate(-5deg)}
+.upd .post .b{flex:none;width:52.4%;box-sizing:border-box;padding:36px;gap:20px}
+.upd .post .h3{font-size:clamp(25px,2.22vw,36px);line-height:1.08;letter-spacing:-.03em}
+.upd .post p{font-size:15px;line-height:23px;margin:0}
+.upd .post .ph{flex:1;height:auto;border-top:0;border-left:1px solid var(--line)}
+.upd .pdots{display:flex;justify-content:center;margin-top:25px}
+.upd .pdots button{display:grid;place-items:center;min-width:14px;height:24px;padding:0 4px;border:0;background:none;cursor:pointer}
+.upd .pdots button::before{content:"";width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);transition:width .4s,background .4s}
+.upd .pdots button[aria-current]::before{width:28px;background:var(--or)}
+.upd .pdots button:focus-visible{outline:2px solid var(--hl);border-radius:4px}
+}
+@media (min-width:1200px) and (prefers-reduced-motion:reduce){
+.upd .post,.upd .post.upcoming,.upd .pdots button::before{transition:none}
+}

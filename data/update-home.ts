@@ -222,7 +222,15 @@ export const updateHome = {
         } as Copy,
         href: "/blog", // TODO
       },
-    ],
+      {
+        // TODO: replace with the third article. Desktop carousel only; tablet and mobile skip `upcoming` items.
+        upcoming: true,
+        meta: "Coming soon" as Copy,
+        title: "More notes are on the way" as Copy,
+        body: "The next article on automation, design and career will land here." as Copy,
+        href: "/blog",
+      },
+    ] as { meta: Copy; title: Copy; body: Copy; href: string; upcoming?: boolean }[],
   },
 
   cta: {
