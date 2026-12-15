@@ -1,11 +1,14 @@
+import { Fragment } from "react";
 import { updateHome } from "@/data/update-home";
 import { V } from "./Copy";
 
 const { hero } = updateHome;
 const firstAccent = hero.titleParts.findIndex((p) => typeof p !== "string");
+const splitAt = (phrase: string) => phrase.lastIndexOf(" ");
 
-/** Accents are "edited" in turn: a cursor drags a selection box over the phrase, then it turns orange. CSS loop in update.css, "Headline edit". */
-function EditedPhrase({ step, children }: { step: 1 | 2; children: string }) {
+/** Accents are "edited" in turn: a cursor drags a selection box over the phrase, then it turns orange. CSS loop in update.css, "Headline edit".
+ *  The second accent is split at its last space (step 2 + step 3) so that, where it wraps, each line gets its own box. */
+function EditedPhrase({ step, children }: { step: 1 | 2 | 3; children: string }) {
   return (
     <em className={`hw hw${step}`}>
       <span className="hp">{children}</span>
@@ -45,10 +48,15 @@ export default function Hero() {
             {hero.titleParts.map((p, i) =>
               typeof p === "string" ? (
                 p
-              ) : (
-                <EditedPhrase key={i} step={i === firstAccent ? 1 : 2}>
+              ) : i === firstAccent ? (
+                <EditedPhrase key={i} step={1}>
                   {p.accent}
                 </EditedPhrase>
+              ) : (
+                <Fragment key={i}>
+                  <EditedPhrase step={2}>{p.accent.slice(0, splitAt(p.accent))}</EditedPhrase>{" "}
+                  <EditedPhrase step={3}>{p.accent.slice(splitAt(p.accent) + 1)}</EditedPhrase>
+                </Fragment>
               ),
             )}
           </h1>
