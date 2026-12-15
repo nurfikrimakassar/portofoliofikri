@@ -420,8 +420,8 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 .upd .hero .g2{display:none}
 .upd .hero .g3{left:0;right:0;top:auto;bottom:0;width:auto;height:240px;background:linear-gradient(rgba(10,10,10,0),#0A0A0A)}
 /* Keep the headline on three lines and clear of the portrait on narrower desktops. */
-.upd .h1{font-size:min(7.2vw,104px,calc((100vw - 660px)/7.8));max-width:8.05em}
-.upd .lead{max-width:min(620px,calc(100vw - 736px))}
+.upd .h1{font-size:min(7.2vw,104px,calc((100vw - 604px)/7.8));max-width:8.05em}
+.upd .lead{max-width:min(620px,calc(100vw - 680px))}
 }
 
 /* Tablet: the desktop portrait and backlight, scaled to the 566px hero. */
