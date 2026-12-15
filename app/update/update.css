@@ -717,6 +717,6 @@ radial-gradient(44% 36% at 56% 62%,rgba(110,32,10,.6),rgba(56,17,7,.3) 55%,rgba(
 /* Mobile Selected Work: WorkCarousel pins .wpin (sticky) for as long as the cards take to slide to the end. */
 @media (max-width:767px){
 .upd #work.pinned{padding-top:0;padding-bottom:0}
-.upd #work.pinned .wpin{position:sticky;padding:28px 0 36px}
+.upd #work.pinned .wpin{position:sticky;padding:56px 0}
 .upd #work.pinned .cards{scroll-snap-type:none;overflow-x:hidden}
 }
