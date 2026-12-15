@@ -11,11 +11,16 @@ import ProductCard from "./_components/ProductCard";
 import Posts from "./_components/Posts";
 import { Cta, Footer } from "./_components/CtaFooter";
 import EditorChrome from "./_components/EditorChrome";
+import Motion from "./_components/Motion";
 
 // Test page for the homepage redesign: kept out of search so it never competes with "/".
 export const metadata: Metadata = {
   title: { absolute: "Fikri — Homepage preview" },
-  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: { index: false, follow: false },
+  },
 };
 
 export default function UpdatePage() {
@@ -36,6 +41,7 @@ export default function UpdatePage() {
       <Cta />
       <Footer />
       <EditorChrome />
+      <Motion />
     </div>
   );
 }

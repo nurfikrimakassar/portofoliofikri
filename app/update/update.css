@@ -412,14 +412,14 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 /* Desktop hero: cut-out portrait lit from behind. Ember core -> copper -> oxblood -> page black,
    so the orange reads as light in the room instead of a flat panel. Tablet and mobile use the same portrait (below). */
 @media (min-width:1200px){
-.upd .hero .glow{display:block}
-.upd .hero .photo{left:auto;right:0;width:746px;height:740px;background:url(/images/update/hero-cutout-2.webp) 0 0/746px 740px no-repeat}
-.upd .hero .rim{display:block;position:absolute;right:0;top:0;width:746px;height:740px;background:url(/images/update/hero-rim-2.webp) 0 0/746px 740px no-repeat;mix-blend-mode:screen}
+.upd .hero .glow{display:block;right:56px}
+.upd .hero .photo{left:auto;right:56px;width:746px;height:740px;background:url(/images/update/hero-cutout-2.webp) 0 0/746px 740px no-repeat}
+.upd .hero .rim{display:block;position:absolute;right:56px;top:0;width:746px;height:740px;background:url(/images/update/hero-rim-2.webp) 0 0/746px 740px no-repeat;mix-blend-mode:screen}
 .upd .hero .g2{display:none}
 .upd .hero .g3{left:0;right:0;top:auto;bottom:0;width:auto;height:240px;background:linear-gradient(rgba(10,10,10,0),#0A0A0A)}
 /* Keep the headline on three lines and clear of the portrait on narrower desktops. */
-.upd .h1{font-size:min(7.2vw,104px,calc((100vw - 604px)/7.8));max-width:8.05em}
-.upd .lead{max-width:min(620px,calc(100vw - 680px))}
+.upd .h1{font-size:min(7.2vw,104px,calc((100vw - 660px)/7.8));max-width:8.05em}
+.upd .lead{max-width:min(620px,calc(100vw - 736px))}
 }
 
 /* Tablet: the desktop portrait and backlight, scaled to the 566px hero. */
@@ -438,9 +438,9 @@ mask:linear-gradient(90deg,transparent,#000 40%,#000 66%,transparent 86%),linear
 @media (max-width:767px){
 .upd .mphoto{position:relative;padding-top:36px}
 .upd .mphoto::before{content:"";position:absolute;inset:0;pointer-events:none;background:
-radial-gradient(28% 22% at 56% 30%,rgba(255,122,56,.75),rgba(254,95,33,.35) 50%,rgba(254,95,33,0)),
-radial-gradient(42% 34% at 56% 38%,rgba(232,74,16,.7),rgba(160,46,12,.38) 50%,rgba(90,24,8,0)),
-radial-gradient(44% 46% at 56% 50%,rgba(110,32,10,.6),rgba(56,17,7,.3) 55%,rgba(10,10,10,0))}
+radial-gradient(26% 20% at 56% 47%,rgba(255,122,56,.75),rgba(254,95,33,.35) 50%,rgba(254,95,33,0)),
+radial-gradient(40% 30% at 56% 55%,rgba(232,74,16,.7),rgba(160,46,12,.38) 50%,rgba(90,24,8,0)),
+radial-gradient(44% 36% at 56% 62%,rgba(110,32,10,.6),rgba(56,17,7,.3) 55%,rgba(10,10,10,0))}
 .upd .mphoto div{background:url(/images/update/hero-cutout-2.webp) 50% 0/auto 100% no-repeat}
 .upd .mphoto div::before{content:"";position:absolute;inset:0;background:url(/images/update/hero-rim-2.webp) 50% 0/auto 100% no-repeat;mix-blend-mode:screen}
 .upd .mphoto div::after{background:linear-gradient(rgba(10,10,10,0) 72%,var(--bg))}
@@ -684,4 +684,37 @@ radial-gradient(44% 46% at 56% 50%,rgba(110,32,10,.6),rgba(56,17,7,.3) 55%,rgba(
 }
 @media (min-width:1200px) and (prefers-reduced-motion:reduce){
 .upd .post,.upd .post.upcoming,.upd .pdots button::before{transition:none}
+}
+
+/* ---- Micro-interactions ----
+   Reveal: Motion.tsx tags elements .rv and adds .in when they scroll into view (staggered by --rv-i).
+   Uses the individual `translate` property so it never fights an element's own `transform` (hover lifts, carousels). */
+@media (prefers-reduced-motion:no-preference){
+.upd.rv-on .rv{opacity:0;translate:0 24px;transition:opacity .7s cubic-bezier(.2,.7,.2,1) calc(var(--rv-i,0)*90ms),translate .8s cubic-bezier(.2,.7,.2,1) calc(var(--rv-i,0)*90ms)}
+.upd.rv-on .rv.in{opacity:1;translate:none}
+/* Live dot in the status chip. */
+.upd .chip i{animation:upd-live 2.4s ease-out infinite}
+@keyframes upd-live{0%{box-shadow:0 0 0 0 rgba(53,212,156,.45),0 0 10px rgba(53,212,156,.5)}70%,100%{box-shadow:0 0 0 7px rgba(53,212,156,0),0 0 10px rgba(53,212,156,.5)}}
+}
+.upd .stat b,.upd .tile,.upd .job,.upd .tag,.upd .prod,.upd .svc article,.upd .ga{transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s,color .3s}
+@media (hover:hover){
+.upd .stat:hover b{transform:translateY(-3px)}
+.upd .tile:hover{transform:translateY(-4px)}
+.upd .job:hover{transform:translateX(6px)}
+.upd .job:hover .tag{border-color:rgba(254,95,33,.45);color:var(--t1)}
+.upd .tags .tag:hover,.upd .stack .tag:hover{border-color:rgba(255,255,255,.28);color:var(--t1)}
+.upd .prod:hover{border-color:rgba(254,95,33,.4)}
+.upd .prod:hover .ph{transform:scale(1.02)}
+.upd .svc article:hover{transform:translateY(-4px)}
+}
+.upd .prod .ph{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+/* Touch: a short press-in on anything tappable. */
+.upd .btn:active{transform:scale(.97)}
+.upd .pc:active,.upd .post:active,.upd .tile:active,.upd .prod:active{transform:scale(.985)}
+
+/* Mobile Selected Work: WorkCarousel pins .wpin (sticky) for as long as the cards take to slide to the end. */
+@media (max-width:767px){
+.upd #work.pinned{padding-top:0;padding-bottom:0}
+.upd #work.pinned .wpin{position:sticky;padding:28px 0 36px}
+.upd #work.pinned .cards{scroll-snap-type:none;overflow-x:hidden}
 }
