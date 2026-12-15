@@ -22,16 +22,21 @@ export default function WorkCarousel() {
       el = cards.current;
     if (!s || !p || !el) return;
     const mq = matchMedia("(max-width: 767px)");
+    // dist: how far the cards slide. nav: the slide starts once the section top reaches the navbar.
+    // top: where the pin sticks; above the navbar when the section is taller than the screen.
+    // The slide runs over `total` px of scroll: first while the section still rises to its sticky spot, then while pinned.
     let dist = 0,
+      nav = 0,
       top = 0,
+      total = 0,
       raf = 0;
 
     function update() {
       raf = 0;
-      if (!mq.matches || dist <= 0) return;
+      if (!mq.matches || total <= 0) return;
       const k = Math.min(
         1,
-        Math.max(0, (top - s!.getBoundingClientRect().top) / dist),
+        Math.max(0, (nav - s!.getBoundingClientRect().top) / total),
       );
       el!.scrollLeft = k * dist;
     }
@@ -44,13 +49,14 @@ export default function WorkCarousel() {
       }
       s!.classList.add("pinned");
       dist = el!.scrollWidth - el!.clientWidth;
-      const nav =
+      nav =
         document.querySelector(".upd .nav")?.getBoundingClientRect().height ??
         0;
-      // Taller than the screen left under the nav? Pin it higher so the cards stay in view.
       top = Math.min(nav, innerHeight - p!.offsetHeight);
+      const pinned = Math.max(dist - (nav - top), dist * 0.6);
+      total = nav - top + pinned;
       p!.style.top = `${top}px`;
-      s!.style.height = `${p!.offsetHeight + dist}px`;
+      s!.style.height = `${p!.offsetHeight + pinned}px`;
       update();
     }
     const onScroll = () => {

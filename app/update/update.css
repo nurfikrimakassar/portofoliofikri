@@ -170,6 +170,8 @@
 .upd .cols h4{margin:0;color:var(--t3)}
 .upd .foot .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;border-top:1px solid #1F1F1F;color:var(--t3)}
 .upd .gut{position:absolute;left:0;width:var(--gx);pointer-events:none;z-index:4;background:var(--bg)}
+/* Mobile: covers the strip right of the right-hand rule, like the gutter does on the left, so sliding cards stop at the line. */
+.upd .gut-r{left:auto;right:0}
 .upd .gut .nums{position:absolute;right:var(--nr,16px);top:6px;text-align:right;font:400 11px/24px var(--mono);color:var(--tg);white-space:pre;overflow:hidden}
 .upd .vline{position:absolute;width:1px;background:var(--bd);pointer-events:none;z-index:4}
 .upd .jn{position:absolute;width:8px;height:8px;border-radius:3px;background:var(--mu);border:1px solid var(--bs);transform:translate(-50%,-50%);z-index:5;pointer-events:none}
@@ -294,10 +296,10 @@
 .upd .mphoto{display:block;padding:0 12px 0 29px}
 .upd .mphoto div{height:380px;background:url(/images/update/hero-m.png) center top/cover;position:relative}
 .upd .mphoto div::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),rgba(10,10,10,0) 29%,rgba(10,10,10,0) 63%,var(--bg))}
-.upd .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:56px;padding-bottom:56px}
+.upd .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:24px;padding-bottom:24px}
 .upd .stat,.upd .stat:first-child{border:1px solid var(--bd);padding:16px 14px}
 .upd .stat b{font-size:32px;color:var(--ac)}
-.upd .stack{flex-direction:column;align-items:flex-start;gap:14px;padding:56px var(--pr) 56px var(--pl)}
+.upd .stack{flex-direction:column;align-items:flex-start;gap:14px;padding:28px var(--pr) 28px var(--pl)}
 .upd .mq{flex:none;width:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .upd .sec{padding-top:56px;padding-bottom:56px}
 .upd .head{flex-direction:column;align-items:stretch;margin-bottom:24px}
@@ -436,7 +438,7 @@ mask:linear-gradient(90deg,transparent,#000 40%,#000 66%,transparent 86%),linear
 /* Mobile: same portrait under the copy. The backlight sits on .mphoto itself and fades out before every edge,
    so the orange never shows a hard cut. */
 @media (max-width:767px){
-.upd .mphoto{position:relative;margin-top:-28px}
+.upd .mphoto{position:relative;margin-top:-12px}
 .upd .mphoto::before{content:"";position:absolute;inset:0;pointer-events:none;background:
 radial-gradient(26% 20% at 56% 47%,rgba(255,122,56,.75),rgba(254,95,33,.35) 50%,rgba(254,95,33,0)),
 radial-gradient(40% 30% at 56% 55%,rgba(232,74,16,.7),rgba(160,46,12,.38) 50%,rgba(90,24,8,0)),
