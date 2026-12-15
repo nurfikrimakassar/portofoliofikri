@@ -719,4 +719,5 @@ radial-gradient(44% 36% at 56% 62%,rgba(110,32,10,.6),rgba(56,17,7,.3) 55%,rgba(
 .upd #work.pinned{padding-top:0;padding-bottom:0}
 .upd #work.pinned .wpin{position:sticky;padding:56px 0}
 .upd #work.pinned .cards{scroll-snap-type:none;overflow-x:hidden}
+.upd #work.pinned .pc .ph{height:var(--wph,260px)}
 }

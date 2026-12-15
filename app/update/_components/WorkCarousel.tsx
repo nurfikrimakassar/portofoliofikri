@@ -22,21 +22,21 @@ export default function WorkCarousel() {
       el = cards.current;
     if (!s || !p || !el) return;
     const mq = matchMedia("(max-width: 767px)");
-    // dist: how far the cards slide. nav: the slide starts once the section top reaches the navbar.
-    // top: where the pin sticks; above the navbar when the section is taller than the screen.
-    // The slide runs over `total` px of scroll: first while the section still rises to its sticky spot, then while pinned.
+    // The section sticks right under the navbar and stays put while the cards slide `dist` px sideways;
+    // only then does the page move on. To keep the cards whole on short screens, the preview area
+    // shrinks (--wph, down to MIN_PH); the pager and "All projects" may sit below the fold until the slide ends.
+    const MIN_PH = 110;
     let dist = 0,
       nav = 0,
-      top = 0,
-      total = 0,
+      basePh = 0,
       raf = 0;
 
     function update() {
       raf = 0;
-      if (!mq.matches || total <= 0) return;
+      if (!mq.matches || dist <= 0) return;
       const k = Math.min(
         1,
-        Math.max(0, (nav - s!.getBoundingClientRect().top) / total),
+        Math.max(0, (nav - s!.getBoundingClientRect().top) / dist),
       );
       el!.scrollLeft = k * dist;
     }
@@ -44,19 +44,30 @@ export default function WorkCarousel() {
       if (!mq.matches) {
         s!.classList.remove("pinned");
         s!.style.height = "";
+        s!.style.removeProperty("--wph");
         p!.style.top = "";
         return;
       }
       s!.classList.add("pinned");
-      dist = el!.scrollWidth - el!.clientWidth;
+      const ph = el!.querySelector<HTMLElement>(".ph");
+      if (!ph) return;
+      if (!basePh) basePh = ph.offsetHeight;
       nav =
         document.querySelector(".upd .nav")?.getBoundingClientRect().height ??
         0;
-      top = Math.min(nav, innerHeight - p!.offsetHeight);
-      const pinned = Math.max(dist - (nav - top), dist * 0.6);
-      total = nav - top + pinned;
-      p!.style.top = `${top}px`;
-      s!.style.height = `${p!.offsetHeight + pinned}px`;
+      // Where the cards would end with the full-height preview, measured from the top of the pinned block.
+      const cardsEnd =
+        el!.getBoundingClientRect().bottom -
+        p!.getBoundingClientRect().top +
+        (basePh - ph.offsetHeight);
+      const over = cardsEnd + 8 - (innerHeight - nav);
+      const want = Math.round(
+        Math.min(basePh, Math.max(MIN_PH, basePh - Math.max(0, over))),
+      );
+      if (want !== ph.offsetHeight) s!.style.setProperty("--wph", `${want}px`);
+      dist = el!.scrollWidth - el!.clientWidth;
+      p!.style.top = `${nav}px`;
+      s!.style.height = `${p!.offsetHeight + dist}px`;
       update();
     }
     const onScroll = () => {
