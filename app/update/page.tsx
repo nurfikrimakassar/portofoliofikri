@@ -7,7 +7,6 @@ import Experience from "./_components/Experience";
 import WorkCarousel from "./_components/WorkCarousel";
 import InFrameMarquee from "./_components/InFrameMarquee";
 import DesignGrid from "./_components/DesignGrid";
-import ProductCard from "./_components/ProductCard";
 import Posts from "./_components/Posts";
 import { Cta, Footer } from "./_components/CtaFooter";
 import EditorChrome from "./_components/EditorChrome";
@@ -36,7 +35,7 @@ export default function UpdatePage() {
       <WorkCarousel />
       <InFrameMarquee />
       <DesignGrid />
-      <ProductCard />
+      {/* Digital products section hidden until there is a real product (ProductCard.tsx is kept). */}
       <Posts />
       <Cta />
       <Footer />

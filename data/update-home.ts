@@ -19,7 +19,6 @@ export const updateHome = {
     links: [
       { label: "Home", href: "/update" },
       { label: "Work", href: "/work" },
-      { label: "Products", href: "/products" },
       { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },
     ] satisfies LinkItem[],
@@ -36,7 +35,7 @@ export const updateHome = {
     intro:
       "Hi, I'm Nurfikri, an Informatics Engineering student at Hasanuddin University. I combine web development, automation and graphic design to solve problems with structured systems.",
     primary: { label: "View work ↗", href: "#work" },
-    secondary: { label: "Digital products", href: "#products" },
+    secondary: { label: "Get in touch", href: "/contact" },
   },
 
   stats: [
@@ -249,7 +248,6 @@ export const updateHome = {
         links: [
           { label: "Home", href: "/update" },
           { label: "Work", href: "/work" },
-          { label: "Products", href: "/products" },
           { label: "Blog", href: "/blog" },
           { label: "Contact", href: "/contact" },
         ],
