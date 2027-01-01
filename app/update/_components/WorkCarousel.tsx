@@ -27,7 +27,7 @@ export default function WorkCarousel() {
     // shrinks (--wph, down to MIN_PH); the pager and "All projects" may sit below the fold until the slide ends.
     // The preview height is worked out once per screen width against the small viewport (100svh, browser bars
     // shown), so it does not jump when the mobile address bar hides or shows while scrolling.
-    const MIN_PH = 110;
+    const MIN_PH = 220;
     let dist = 0,
       nav = 0,
       basePh = 0,
