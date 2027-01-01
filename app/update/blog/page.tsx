@@ -1,6 +1,7 @@
 import { Shell, PageHero, Counts, Arrow, draftMeta } from "../_components/Inner";
 import { SectionHead, A, GoArrow } from "../_components/Copy";
 import { posts } from "@/data/update-pages";
+import Ph from "../_components/Ph";
 
 export const metadata = draftMeta("Blog");
 
@@ -43,7 +44,7 @@ export default function BlogPage() {
                 <GoArrow />
               </span>
             </div>
-            <div className="ph mono">Cover photo</div>
+            <Ph src={featured.cover} label="Cover photo" />
           </A>
         </div>
       </section>

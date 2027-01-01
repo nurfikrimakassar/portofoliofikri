@@ -1,5 +1,6 @@
 import { updateHome } from "@/data/update-home";
 import { A, GoArrow, MoreButton, SectionHead, V } from "./Copy";
+import Ph from "./Ph";
 
 const { posts } = updateHome;
 // One featured article only: the first real (non-upcoming) item.
@@ -26,7 +27,7 @@ export default function Posts() {
               <GoArrow />
             </span>
           </div>
-          <div className="ph mono">Cover photo</div>
+          <Ph src={post.img} label="Cover photo" />
         </A>
       </div>
       <MoreButton {...posts.more} mobile />

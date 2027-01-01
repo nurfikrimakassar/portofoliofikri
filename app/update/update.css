@@ -780,6 +780,7 @@ background:radial-gradient(50% 50% at 50% 50%,rgba(254,95,33,.26),rgba(160,46,12
 .upd .impact b{font-weight:600;font-size:clamp(32px,3.6vw,52px);line-height:1;letter-spacing:-.04em;color:var(--t1)}
 .upd .impact div:first-child b{color:var(--ac)}
 .upd .impact span{color:var(--t2)}
+.upd .impact:has(>div:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 /* Story: sticky table of contents + reading column. */
 .upd .story{display:grid;grid-template-columns:260px minmax(0,1fr);gap:80px;align-items:start}
 .upd .toc{position:sticky;top:112px;display:grid;gap:16px}
@@ -959,6 +960,7 @@ background:radial-gradient(50% 50% at 50% 50%,rgba(254,95,33,.26),rgba(160,46,12
 .upd .impact{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .upd .impact div{padding:16px;gap:8px}
 .upd .impact div:first-child{grid-column:1/-1}
+.upd .impact:has(>div:nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}
 .upd .impact b{font-size:26px}
 .upd .impact span{font-size:13px;line-height:1.35}
 .upd .prose{gap:48px}
@@ -998,3 +1000,6 @@ background:radial-gradient(50% 50% at 50% 50%,rgba(254,95,33,.26),rgba(160,46,12
 .upd .nextcard .b,.upd .cm,.upd .helpcard,.upd .ideabox,.upd .author,.upd .impact div{padding:20px}
 .upd .phero,.upd .phero.compact{padding-bottom:40px}
 }
+/* Real images inside media slots (Ph component): the image covers the slot, placeholder styling stays as the backdrop. */
+.upd .ph.img{position:relative;overflow:hidden;font-size:0}
+.upd .ph.img img{object-fit:cover}

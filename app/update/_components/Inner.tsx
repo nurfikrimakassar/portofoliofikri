@@ -5,6 +5,7 @@ import Motion from "./Motion";
 import { Cta, Footer } from "./CtaFooter";
 import { A, GoArrow } from "./Copy";
 import type { Project } from "@/data/update-pages";
+import Ph from "./Ph";
 
 /** Inner pages are drafts for the Figma review: kept out of search like /update itself. */
 export function draftMeta(title: string): Metadata {
@@ -85,7 +86,7 @@ export function Counts({ items }: { items: { value: string; label: string }[] })
 export function ProjectCard({ p }: { p: Project }) {
   return (
     <A className="pc" href={`/update/work/${p.slug}`}>
-      <div className="ph mono">Project preview</div>
+      <Ph src={p.cover} label="Project preview" />
       <div className="b">
         <div className="meta mono">
           <span>

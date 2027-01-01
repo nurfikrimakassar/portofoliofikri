@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Shell, PageHero, draftMeta } from "../../_components/Inner";
 import { A, GoArrow } from "../../_components/Copy";
 import { projects } from "@/data/update-pages";
+import Ph from "../../_components/Ph";
 
 // Only projects with a written case study get a page for now.
 const ready = projects.filter((p) => p.sections.length > 0);
@@ -21,6 +22,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   if (!p) notFound();
   const next = projects.find((x) => x.slug === p.next) ?? projects[0];
   const design = p.kind === "design";
+  // Each gallery row takes the next n images from p.images, in order.
+  let gi = 0;
+  const gal = p.sections.map((s) => (s.gallery ?? []).map((n) => Array.from({ length: n }, () => p.images?.[gi++])));
 
   return (
     <Shell active="/work">
@@ -31,17 +35,19 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <div className="pmeta mono">
             <b>{p.index}</b>
             <span>{p.category}</span>
-            <i />
-            <span>{p.year}</span>
+            {p.year && (
+              <>
+                <i />
+                <span>{p.year}</span>
+              </>
+            )}
           </div>
         }
         title={p.title}
         lead={p.summary}
       >
         {/* Phones only: cover right under the title, facts as a short label/value list (update.css, "Case study hero"). */}
-        <div className="ph mono cover mcover" aria-hidden="true">
-          {design ? "Campaign cover" : "Project cover"}
-        </div>
+        <Ph src={p.cover} label={design ? "Campaign cover" : "Project cover"} className="cover mcover" sizes="100vw" priority />
         <dl className="mfacts">
           {p.facts.map((f) => (
             <div key={f.k}>
@@ -76,7 +82,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       </section>
 
       <section className="sec cover-sec cs-cover">
-        <div className="ph mono cover">{design ? "Campaign cover" : "Project cover"}</div>
+        <Ph src={p.cover} label={design ? "Campaign cover" : "Project cover"} className="cover" sizes="100vw" />
         {p.stack && (
           <div className="stackrow">
             <span className="mono">Built with</span>
@@ -134,10 +140,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               )}
               {s.gallery?.map((n, j) => (
                 <div className="gal" style={{ "--n": n } as React.CSSProperties} key={j}>
-                  {Array.from({ length: n }, (_, k) => (
-                    <div className="ph mono" key={k}>
-                      {design ? "Artwork" : "Screenshot"}
-                    </div>
+                  {gal[i][j].map((src, k) => (
+                    <Ph key={k} src={src} label={design ? "Artwork" : "Screenshot"} sizes={n > 1 ? "(max-width: 767px) 50vw, 33vw" : "100vw"} />
                   ))}
                 </div>
               ))}
@@ -156,7 +160,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <A className="nextcard" href={next.sections.length ? `/update/work/${next.slug}` : "/update/work"}>
           <div className="b">
             <span className="mono">
-              <b>{next.index}</b> {next.category} · {next.year}
+              <b>{next.index}</b> {next.category}{next.year && ` · ${next.year}`}
             </span>
             <h3 className="h2">{next.title}</h3>
             <p>{next.summary}</p>
@@ -165,7 +169,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <GoArrow />
             </span>
           </div>
-          <div className="ph mono">Project preview</div>
+          <Ph src={next.cover} label="Project preview" />
         </A>
       </section>
     </Shell>

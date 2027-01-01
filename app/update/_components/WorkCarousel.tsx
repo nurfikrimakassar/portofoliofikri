@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { updateHome } from "@/data/update-home";
 import { A, GoArrow, MoreButton, SectionHead, V } from "./Copy";
+import Ph from "./Ph";
 
 const { work } = updateHome;
 
@@ -136,7 +137,7 @@ export default function WorkCarousel() {
         <div className="cards" ref={cards} onScroll={onScroll}>
           {work.projects.map((p) => (
             <A className="pc" href={p.href} key={p.index}>
-              <div className="ph mono">Project preview</div>
+              <Ph src={p.img} label="Project preview" sizes="(max-width: 767px) 80vw, 33vw" />
               <div className="b">
                 <div className="meta mono">
                   <span>

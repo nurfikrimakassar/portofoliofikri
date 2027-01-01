@@ -1,5 +1,6 @@
 import { updateHome } from "@/data/update-home";
 import { A, MoreButton, SectionHead, V } from "./Copy";
+import Ph from "./Ph";
 
 const { design } = updateHome;
 
@@ -10,7 +11,7 @@ export default function DesignGrid() {
       <div className="grid3">
         {design.tiles.map((d, i) => (
           <A className="tile" href={d.href} key={i}>
-            <div className="ph mono">Artwork</div>
+            <Ph src={d.img} label="Artwork" sizes="(max-width: 767px) 50vw, 33vw" />
             <div className="cap">
               <b className="h4 tn">
                 <V copy={d.title} />

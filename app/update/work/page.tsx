@@ -2,6 +2,7 @@ import { Shell, PageHero, Counts, ProjectCard, draftMeta } from "../_components/
 import { SectionHead, A } from "../_components/Copy";
 import { projects, designTiles } from "@/data/update-pages";
 import WorkFilters from "../_components/WorkFilters";
+import Ph from "../_components/Ph";
 
 export const metadata = draftMeta("Work");
 
@@ -44,7 +45,7 @@ export default function WorkPage() {
         <div className="grid3">
           {designTiles.map((d, i) => (
             <A className="tile" href={`/update/work/${d.slug}`} key={i}>
-              <div className="ph mono">Artwork</div>
+              <Ph src={d.img} label="Artwork" sizes="(max-width: 767px) 50vw, 33vw" />
               <div className="cap">
                 <b className="h4 tn">{d.title}</b>
                 <span className="mono">{d.category}</span>

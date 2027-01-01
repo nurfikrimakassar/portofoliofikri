@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Shell, PageHero, draftMeta } from "../../_components/Inner";
 import { A, GoArrow } from "../../_components/Copy";
 import { posts, article } from "@/data/update-pages";
+import Ph from "../../_components/Ph";
 
 export function generateStaticParams() {
   return [{ slug: article.slug }];
@@ -44,7 +45,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       </PageHero>
 
       <section className="sec cover-sec">
-        <div className="ph mono cover">Cover photo</div>
+        <Ph src={post.cover} label="Cover photo" className="cover" sizes="100vw" priority />
       </section>
 
       <section className="sec story read">
@@ -120,7 +121,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <GoArrow />
             </span>
           </div>
-          <div className="ph mono">Cover photo</div>
+          <Ph src={next.cover} label="Cover photo" />
         </A>
       </section>
     </Shell>

@@ -3,6 +3,10 @@
 // A Copy can differ per breakpoint: desktop ≥1200, tablet 768–1199, mobile <768.
 // Omitted tablet/mobile values fall back to desktop.
 
+import { designTiles, posts, projects } from "./update-pages";
+
+const coverOf = (slug: string) => projects.find((p) => p.slug === slug)?.cover;
+
 export type Copy = string | { desktop: string; tablet?: string; mobile?: string };
 export type LinkItem = { label: string; href: string };
 
@@ -126,6 +130,7 @@ export const updateHome = {
           mobile: "A full-stack registration portal that digitizes internship intake.",
         } as Copy,
         href: "/work", // TODO: link to the case study page once it exists
+        img: coverOf("diskominfo-intern-website"),
       },
       {
         index: "W02",
@@ -137,6 +142,7 @@ export const updateHome = {
           tablet: "An AI-assisted workflow using Telegram and Google Forms to recap media reports in real time.",
           mobile: "Telegram + Google Forms workflow that recaps media reports.",
         } as Copy,
+        img: coverOf("news-data-collection-kkn"),
         href: "/work", // TODO
       },
       {
@@ -149,6 +155,7 @@ export const updateHome = {
           tablet: "A Pomodoro focus timer for students and professionals, in active development.",
           mobile: "A Pomodoro focus timer, in active development.",
         } as Copy,
+        img: coverOf("studybuddy-pomodoro-timer"),
         href: "/work", // TODO
       },
     ],
@@ -176,7 +183,7 @@ export const updateHome = {
       { title: { desktop: "Profil Kota Makassar 2026", mobile: "Profil Kota Makassar" } as Copy, category: "Book Layout" as Copy },
       { title: "Dribbble Shots" as Copy, category: { desktop: "Design Showcase", tablet: "Showcase" } as Copy },
       { title: "Identitas Unhas" as Copy, category: "Social Media" as Copy },
-    ].map((t) => ({ ...t, href: "/work" /* TODO: link each tile to its /graphic/[id] page */ })),
+    ].map((t, i) => ({ ...t, img: designTiles[i]?.img, href: "/work" /* TODO: link each tile to its /graphic/[id] page */ })),
   },
 
   product: {
@@ -209,6 +216,7 @@ export const updateHome = {
           tablet: "Leaving my comfort zone and how I ended up in product management.",
           mobile: "Leaving my comfort zone and how I ended up in product.",
         } as Copy,
+        img: posts.find((x) => x.featured)?.cover,
         href: "/blog", // TODO: link to the article
       },
       {
@@ -229,7 +237,7 @@ export const updateHome = {
         body: "The next article on automation, design and career will land here." as Copy,
         href: "/blog",
       },
-    ] as { meta: Copy; title: Copy; body: Copy; href: string; upcoming?: boolean }[],
+    ] as { meta: Copy; title: Copy; body: Copy; href: string; img?: string; upcoming?: boolean }[],
   },
 
   cta: {
