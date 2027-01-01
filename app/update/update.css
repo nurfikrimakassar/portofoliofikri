@@ -921,6 +921,9 @@ background:radial-gradient(50% 50% at 50% 50%,rgba(254,95,33,.26),rgba(160,46,12
 .upd .counts div:nth-child(n+3){display:none}
 /* Work filters on phones: no "All work" chip, just the two categories. */
 .upd .wfilters a:first-child{display:none}
+.upd .pcopy .wfilters{justify-self:stretch;width:100%}
+.upd .wfilters a{flex:1 1 0;text-align:center}
+.upd .wfilters a:nth-child(2){color:var(--t1);background:linear-gradient(180deg,#262626,#171717);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.5)}
 .upd .counts div{padding:16px;gap:8px}
 .upd .counts dt{font-size:11px;letter-spacing:.04em}
 .upd .counts dd{font-size:28px}
@@ -945,12 +948,21 @@ background:radial-gradient(50% 50% at 50% 50%,rgba(254,95,33,.26),rgba(160,46,12
 .upd .cs-cover .stackrow{margin-top:0}
 .upd .story .toc{display:none}
 .upd .stackrow{flex-direction:column;align-items:flex-start;gap:12px}
-.upd .impact{grid-template-columns:minmax(0,1fr)}
+/* Impact: the headline number spans the row, the other two sit side by side. */
+.upd .impact{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.upd .impact div{padding:16px;gap:8px}
+.upd .impact div:first-child{grid-column:1/-1}
+.upd .impact b{font-size:26px}
+.upd .impact span{font-size:13px;line-height:1.35}
 .upd .prose{gap:48px}
 .upd .prose .h3{font-size:24px}
 .upd .prose p{font-size:16px}
 .upd .prose blockquote{font-size:20px;padding-left:18px}
-.upd .gal{grid-template-columns:minmax(0,1fr)}
+/* Galleries: two per row; an odd last image takes the full row. */
+.upd .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.upd .gal[style*="--n:1"],.upd .gal[style*="--n: 1"]{grid-template-columns:minmax(0,1fr)}
+.upd .gal>.ph:last-child:nth-child(odd){grid-column:1/-1}
+.upd .gal .ph{font-size:10px}
 .upd .nextcard .b{padding:24px}
 .upd .pager2 .mono{display:none}
 .upd .plist a,.upd .plist .soonrow{grid-template-columns:minmax(0,1fr) 20px;gap:8px 16px;padding:22px 0}
