@@ -765,6 +765,11 @@ background:radial-gradient(50% 50% at 50% 50%,rgba(254,95,33,.26),rgba(160,46,12
 .upd .fact span{color:var(--t3)}
 .upd .fact b{font-weight:500;font-size:18px;line-height:1.4;letter-spacing:-.01em}
 .upd .cover-sec{padding-top:56px}
+.upd .mcover,.upd .mfacts{display:none}
+.upd .mfacts{margin:0;border-top:1px solid var(--bd)}
+.upd .mfacts div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--bd)}
+.upd .mfacts dt{color:var(--t3);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.upd .mfacts dd{margin:0;color:var(--t1);font-size:15px;line-height:1.4}
 .upd .cover{height:clamp(320px,42vw,620px);border-radius:var(--rad);border:1px solid var(--line);box-shadow:var(--lift)}
 .upd .stackrow{display:flex;align-items:center;gap:24px;margin-top:28px}
 .upd .stackrow>.mono{color:var(--t3);flex:none}
@@ -920,17 +925,20 @@ background:radial-gradient(50% 50% at 50% 50%,rgba(254,95,33,.26),rgba(160,46,12
 .upd .wgrid{grid-template-columns:minmax(0,1fr);padding:0}
 .upd .wgrid .meta{gap:12px}
 .upd .wgrid .pc .ph{height:200px}
-/* Compact stacking: hero buttons share one row, facts sit 2x2, no table of contents above the story. */
+/* Compact stacking: hero buttons share one row, no table of contents above the story. */
 .upd .phero,.upd .phero.compact{padding:40px var(--pr) 36px var(--pl)}
 .upd .phero .btns{flex-direction:row;gap:10px}
 .upd .phero .btns .btn{flex:1 1 0;width:auto;min-width:0;height:44px;padding:0 12px}
-.upd .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-.upd .fact,.upd .fact:nth-child(3){padding:18px 16px 18px 0;border-left:0;gap:6px}
-.upd .fact:nth-child(even){padding-left:16px;padding-right:0;border-left:1px solid var(--bd)}
-.upd .fact:nth-child(n+3){border-top:1px solid var(--bd)}
-.upd .fact b{font-size:16px}
 .upd .cover-sec{padding-top:24px}
 .upd .cover{height:200px}
+/* Case study hero: title -> cover -> summary -> facts list -> buttons; the separate facts band and cover move up here. */
+.upd .pcopy:has(.mcover)>*{order:0}
+.upd .pcopy .mcover{display:flex;align-items:center;justify-content:center;order:1;justify-self:stretch;margin:4px 0}
+.upd .pcopy:has(.mcover)>.lead{order:2}
+.upd .pcopy .mfacts{display:grid;order:3;justify-self:stretch}
+.upd .pcopy:has(.mcover)>.btns{order:4;margin-top:4px}
+.upd .facts,.upd .cs-cover>.cover{display:none}
+.upd .cs-cover .stackrow{margin-top:0}
 .upd .story .toc{display:none}
 .upd .stackrow{flex-direction:column;align-items:flex-start;gap:12px}
 .upd .impact{grid-template-columns:minmax(0,1fr)}

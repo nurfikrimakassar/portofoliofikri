@@ -38,6 +38,18 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         title={p.title}
         lead={p.summary}
       >
+        {/* Phones only: cover right under the title, facts as a short label/value list (update.css, "Case study hero"). */}
+        <div className="ph mono cover mcover" aria-hidden="true">
+          {design ? "Campaign cover" : "Project cover"}
+        </div>
+        <dl className="mfacts">
+          {p.facts.map((f) => (
+            <div key={f.k}>
+              <dt className="mono">{f.k}</dt>
+              <dd>{f.v}</dd>
+            </div>
+          ))}
+        </dl>
         {(p.live || p.repo) && (
           <div className="btns">
             {p.live && (
@@ -63,7 +75,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         ))}
       </section>
 
-      <section className="sec cover-sec">
+      <section className="sec cover-sec cs-cover">
         <div className="ph mono cover">{design ? "Campaign cover" : "Project cover"}</div>
         {p.stack && (
           <div className="stackrow">
