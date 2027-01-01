@@ -978,3 +978,16 @@ background:radial-gradient(50% 50% at 50% 50%,rgba(254,95,33,.26),rgba(160,46,12
 .upd .notify{flex-direction:column}
 .upd .notify input{padding:12px}
 }
+
+/* ---- Mobile spacing standard (<=767px) ----
+   Content column: x = --pl .. 100% - --pr on every block, footer included.
+   Cards: 20px inner padding on the sides, so card text always starts 20px in from the card edge.
+   Inner-page heroes: 40px top and bottom. */
+@media (max-width:767px){
+.upd .foot{padding-left:var(--pl);padding-right:var(--pr)}
+.upd .foot .brand{max-width:100%;min-width:0}
+.upd .foot .cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+.upd .pc .b,.upd .post .b,.upd .prod .info,.upd .svc .inner,.upd .stat,.upd .stat:first-child{padding-left:20px;padding-right:20px}
+.upd .nextcard .b,.upd .cm,.upd .helpcard,.upd .ideabox,.upd .author,.upd .impact div{padding:20px}
+.upd .phero,.upd .phero.compact{padding-bottom:40px}
+}
