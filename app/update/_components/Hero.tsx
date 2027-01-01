@@ -7,11 +7,15 @@ const firstAccent = hero.titleParts.findIndex((p) => typeof p !== "string");
 const splitAt = (phrase: string) => phrase.lastIndexOf(" ");
 
 /** Accents are "edited" in turn: a cursor drags a selection box over the phrase, then it turns orange. CSS loop in update.css, "Headline edit".
+ *  On phones (<=518px) the last word reads "designing" (.hsfx).
  *  The second accent is split at its last space (step 2 + step 3) so that, where it wraps, each line gets its own box. */
-function EditedPhrase({ step, children }: { step: 1 | 2 | 3; children: string }) {
+function EditedPhrase({ step, children, phoneSuffix }: { step: 1 | 2 | 3; children: string; phoneSuffix?: string }) {
   return (
     <em className={`hw hw${step}`}>
-      <span className="hp">{children}</span>
+      <span className="hp">
+        {children}
+        {phoneSuffix && <span className="hsfx">{phoneSuffix}</span>}
+      </span>
       <span className="hsel" aria-hidden="true">
         <i />
         <i />
@@ -55,7 +59,9 @@ export default function Hero() {
               ) : (
                 <Fragment key={i}>
                   <EditedPhrase step={2}>{p.accent.slice(0, splitAt(p.accent))}</EditedPhrase>{" "}
-                  <EditedPhrase step={3}>{p.accent.slice(splitAt(p.accent) + 1)}</EditedPhrase>
+                  <EditedPhrase step={3} phoneSuffix="ing">
+                    {p.accent.slice(splitAt(p.accent) + 1)}
+                  </EditedPhrase>
                 </Fragment>
               ),
             )}

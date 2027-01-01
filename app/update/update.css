@@ -632,6 +632,9 @@ radial-gradient(44% 36% at 56% 62%,rgba(110,32,10,.6),rgba(56,17,7,.3) 55%,rgba(
 .upd .h1 .hsel,.upd .h1 .hcur{display:none}
 .upd .h1 .hw .hp{animation-name:none}
 }
+/* Phones only (not tablets or large phones 519-767px): "design" -> "designing". */
+.upd .hsfx{display:none}
+@media (max-width:518px){.upd .hsfx{display:inline}}
 @keyframes upd-paint1{0%,21%{color:var(--t1)}24%,88%{color:inherit}92%,100%{color:var(--t1)}}
 @keyframes upd-paint2{0%,43%{color:var(--t1)}47%,88%{color:inherit}92%,100%{color:var(--t1)}}
 @keyframes upd-paint2s{0%,41%{color:var(--t1)}44%,88%{color:inherit}92%,100%{color:var(--t1)}}

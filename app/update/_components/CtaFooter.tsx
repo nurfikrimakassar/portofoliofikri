@@ -51,7 +51,6 @@ export function Footer() {
       </div>
       <div className="bot mono">
         <span>{footer.copyright}</span>
-        <span className="vm">{footer.builtWith}</span>
         <a className="btt" href="#">
           Back to top ↑
         </a>

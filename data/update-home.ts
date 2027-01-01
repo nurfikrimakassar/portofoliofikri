@@ -271,6 +271,5 @@ export const updateHome = {
       },
     ] satisfies { title: string; links: LinkItem[] }[],
     copyright: "© 2024–2026 Fikri · Makassar, ID",
-    builtWith: "Designed in Figma · Built with Next.js",
   },
 };
