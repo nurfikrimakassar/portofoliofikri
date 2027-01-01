@@ -917,7 +917,8 @@ background:radial-gradient(50% 50% at 50% 50%,rgba(254,95,33,.26),rgba(160,46,12
 .upd .counts dd{font-size:24px}
 .upd .filters{display:flex;overflow-x:auto;max-width:100%;scrollbar-width:none}
 .upd .filters a{flex:none;font-size:13px;padding:7px 11px}
-.upd .wgrid{grid-template-columns:minmax(0,1fr);padding:0 var(--pr) 0 var(--pl)}
+.upd .wgrid{grid-template-columns:minmax(0,1fr);padding:0}
+.upd .wgrid .meta{gap:12px}
 .upd .wgrid .pc .ph{height:200px}
 .upd .facts{grid-template-columns:minmax(0,1fr)}
 .upd .fact,.upd .fact:nth-child(3){padding:20px 0;border-left:0}
