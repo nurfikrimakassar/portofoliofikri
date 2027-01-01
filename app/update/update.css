@@ -916,10 +916,14 @@ background:radial-gradient(50% 50% at 50% 50%,rgba(254,95,33,.26),rgba(160,46,12
 .upd .ph1{font-size:46px}
 .upd .compact .ph1{font-size:34px;line-height:1.05}
 .upd .pglow{right:-300px;top:-200px;width:600px;height:460px}
-.upd .counts{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
-.upd .counts div{padding:14px 12px;gap:6px}
-.upd .counts dt{font-size:10px;letter-spacing:.04em}
-.upd .counts dd{font-size:24px}
+/* Phones show two counts: "Shipping since" / "Latest" (third) drop out. */
+.upd .counts{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));align-self:stretch}
+.upd .counts div:nth-child(n+3){display:none}
+/* Work filters on phones: no "All work" chip, just the two categories. */
+.upd .wfilters a:first-child{display:none}
+.upd .counts div{padding:16px;gap:8px}
+.upd .counts dt{font-size:11px;letter-spacing:.04em}
+.upd .counts dd{font-size:28px}
 .upd .filters{display:flex;overflow-x:auto;max-width:100%;scrollbar-width:none}
 .upd .filters a{flex:none;font-size:13px;padding:7px 11px}
 .upd .wgrid{grid-template-columns:minmax(0,1fr);padding:0}

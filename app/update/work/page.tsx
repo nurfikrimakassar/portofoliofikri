@@ -26,7 +26,7 @@ export default function WorkPage() {
           />
         }
       >
-        <div className="filters" role="tablist" aria-label="Filter work">
+        <div className="filters wfilters" role="tablist" aria-label="Filter work">
           <a className="on" href="#web">All work</a>
           <a href="#web">Web & engineering</a>
           <a href="#design">Design & identity</a>
