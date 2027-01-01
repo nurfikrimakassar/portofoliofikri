@@ -324,7 +324,6 @@
 .upd .frames .row:nth-child(3){display:flex;animation-name:upd-left}
 .upd .shot{height:135px}
 .upd .grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
-.upd .grid3 .tile:nth-child(n+5){display:none}
 .upd .tile .cap{flex-direction:column;gap:4px}
 .upd .prod{grid-template-columns:minmax(0,1fr)}
 .upd .prod .ph{min-height:180px}

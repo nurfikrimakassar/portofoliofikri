@@ -25,11 +25,22 @@ export default function WorkCarousel() {
     // The section sticks right under the navbar and stays put while the cards slide `dist` px sideways;
     // only then does the page move on. To keep the cards whole on short screens, the preview area
     // shrinks (--wph, down to MIN_PH); the pager and "All projects" may sit below the fold until the slide ends.
+    // The preview height is worked out once per screen width against the small viewport (100svh, browser bars
+    // shown), so it does not jump when the mobile address bar hides or shows while scrolling.
     const MIN_PH = 110;
     let dist = 0,
       nav = 0,
       basePh = 0,
+      sizedW = 0,
       raf = 0;
+    function smallViewport() {
+      const probe = document.createElement("div");
+      probe.style.cssText = "position:fixed;top:0;height:100svh;width:0;visibility:hidden";
+      document.body.appendChild(probe);
+      const h = probe.offsetHeight || innerHeight;
+      probe.remove();
+      return h;
+    }
 
     function update() {
       raf = 0;
@@ -45,6 +56,7 @@ export default function WorkCarousel() {
         s!.classList.remove("pinned");
         s!.style.height = "";
         s!.style.removeProperty("--wph");
+        sizedW = 0;
         p!.style.top = "";
         return;
       }
@@ -55,16 +67,19 @@ export default function WorkCarousel() {
       nav =
         document.querySelector(".upd .nav")?.getBoundingClientRect().height ??
         0;
-      // Where the cards would end with the full-height preview, measured from the top of the pinned block.
-      const cardsEnd =
-        el!.getBoundingClientRect().bottom -
-        p!.getBoundingClientRect().top +
-        (basePh - ph.offsetHeight);
-      const over = cardsEnd + 8 - (innerHeight - nav);
-      const want = Math.round(
-        Math.min(basePh, Math.max(MIN_PH, basePh - Math.max(0, over))),
-      );
-      if (want !== ph.offsetHeight) s!.style.setProperty("--wph", `${want}px`);
+      if (sizedW !== innerWidth) {
+        sizedW = innerWidth;
+        // Where the cards would end with the full-height preview, measured from the top of the pinned block.
+        const cardsEnd =
+          el!.getBoundingClientRect().bottom -
+          p!.getBoundingClientRect().top +
+          (basePh - ph.offsetHeight);
+        const over = cardsEnd + 8 - (smallViewport() - nav);
+        const want = Math.round(
+          Math.min(basePh, Math.max(MIN_PH, basePh - Math.max(0, over))),
+        );
+        s!.style.setProperty("--wph", `${want}px`);
+      }
       dist = el!.scrollWidth - el!.clientWidth;
       p!.style.top = `${nav}px`;
       s!.style.height = `${p!.offsetHeight + dist}px`;
@@ -75,6 +90,11 @@ export default function WorkCarousel() {
     };
 
     measure();
+    // Web fonts can change the card text height after the first pass: size once more when they are in.
+    document.fonts?.ready.then(() => {
+      sizedW = 0;
+      measure();
+    });
     const ro = new ResizeObserver(measure);
     ro.observe(p);
     mq.addEventListener("change", measure);
