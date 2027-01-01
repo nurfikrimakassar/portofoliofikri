@@ -1,6 +1,7 @@
 import { Shell, PageHero, Counts, ProjectCard, draftMeta } from "../_components/Inner";
 import { SectionHead, A } from "../_components/Copy";
 import { projects, designTiles } from "@/data/update-pages";
+import WorkFilters from "../_components/WorkFilters";
 
 export const metadata = draftMeta("Work");
 
@@ -26,11 +27,7 @@ export default function WorkPage() {
           />
         }
       >
-        <div className="filters wfilters" role="tablist" aria-label="Filter work">
-          <a className="on" href="#web">All work</a>
-          <a href="#web">Web & engineering</a>
-          <a href="#design">Design & identity</a>
-        </div>
+        <WorkFilters />
       </PageHero>
 
       <section className="sec" id="web" style={{ "--hw": "760px" } as React.CSSProperties}>

@@ -10,7 +10,7 @@ export default function ContactPage() {
       <PageHero
         crumb={[{ label: "contact" }]}
         chip={
-          <span className="chip mono">
+          <span className="chip mono cchip">
             <i />
             Open for projects · Makassar · GMT+8
           </span>
