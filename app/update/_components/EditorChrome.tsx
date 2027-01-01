@@ -26,7 +26,8 @@ export default function EditorChrome() {
     const page = ref.current?.parentElement;
     if (!page) return;
     const hero = page.querySelector<HTMLElement>("#hero");
-    const cta = page.querySelector<HTMLElement>("#contact");
+    // Pages without the orange CTA (Contact) end the rules at the footer.
+    const cta = page.querySelector<HTMLElement>("#contact") ?? page.querySelector<HTMLElement>(".foot");
     if (!hero || !cta) return;
 
     function layout() {

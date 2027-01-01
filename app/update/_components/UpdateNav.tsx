@@ -7,7 +7,7 @@ import { A, V } from "./Copy";
 
 const { links, cta } = updateHome.nav;
 
-export default function UpdateNav() {
+export default function UpdateNav({ active = "/update" }: { active?: string }) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -17,7 +17,7 @@ export default function UpdateNav() {
         </A>
         <div className="links">
           {links.map((l) => (
-            <A key={l.label} className={l.href === "/update" ? "on" : undefined} href={l.href}>
+            <A key={l.label} className={l.href === active ? "on" : undefined} href={l.href}>
               {l.label}
             </A>
           ))}
